@@ -1,0 +1,40 @@
+# =============================================================================
+# accounts.conf.example — Configuração de migração IMAP 1-para-1
+#
+# Como usar:
+#   cp accounts.conf.example accounts.conf
+#   # edite accounts.conf com seus dados
+#   ./migrate_emails.sh
+#
+# ⚠️  NUNCA commite accounts.conf — ele contém senhas reais.
+#     Esse arquivo está protegido pelo .gitignore.
+# =============================================================================
+
+# ── Servidor de origem ────────────────────────────────────────────────────────
+# Porta 143 → STARTTLS (padrão de servidores simples: cPanel, CyberPanel, etc.)
+# Porta 993 → SSL/TLS direto
+SRC_HOST="ip-ou-hostname-do-servidor-de-origem"
+SRC_PORT="143"
+
+# ── Servidor de destino ───────────────────────────────────────────────────────
+# Porta 993 → SSL/TLS (padrão da maioria dos provedores: Hostinger, Gmail, etc.)
+# Porta 143 → STARTTLS
+DST_HOST="imap.seu-provedor.com"
+DST_PORT="993"
+
+# ── Contas a migrar ───────────────────────────────────────────────────────────
+# Formato de cada linha:
+#   "email_origem|senha_origem|email_destino|senha_destino"
+#
+# A estrutura de pastas da origem é replicada exatamente no destino.
+# Não há subpastas criadas — é uma cópia direta conta a conta.
+#
+# Exemplo:
+#   Origem : joao@empresa-antiga.com  →  INBOX/Enviados, INBOX/Spam, ...
+#   Destino: joao@empresa-nova.com    →  INBOX/Enviados, INBOX/Spam, ...  (igual)
+#
+ACCOUNTS=(
+  "usuario1@origem.com|SENHA_SRC1|usuario1@destino.com|SENHA_DST1"
+  "usuario2@origem.com|SENHA_SRC2|usuario2@destino.com|SENHA_DST2"
+  # "usuario3@origem.com|SENHA_SRC3|usuario3@destino.com|SENHA_DST3"  # descomente para incluir
+)

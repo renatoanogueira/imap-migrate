@@ -1,0 +1,9 @@
+# Arquivos de configuração com credenciais reais — nunca commitar
+accounts.conf
+
+# Logs gerados pelo imapsync
+log/
+
+# Editor e arquivos locais
+.vscode/
+lambda_s3_ingestion_log

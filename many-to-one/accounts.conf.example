@@ -1,0 +1,48 @@
+# =============================================================================
+# accounts.conf.example — Configuração de migração IMAP
+#
+# Como usar:
+#   cp accounts.conf.example accounts.conf
+#   # edite accounts.conf com seus dados
+#   ./migrate_emails.sh
+#
+# ⚠️  NUNCA commite accounts.conf — ele contém senhas reais.
+#     Esse arquivo está protegido pelo .gitignore.
+# =============================================================================
+
+# ── Servidor de origem ────────────────────────────────────────────────────────
+# Porta 143 → STARTTLS (padrão de servidores simples: cPanel, CyberPanel, etc.)
+# Porta 993 → SSL/TLS direto
+SRC_HOST="ip-ou-hostname-do-servidor-de-origem"
+SRC_PORT="143"
+
+# ── Servidor de destino ───────────────────────────────────────────────────────
+# Porta 993 → SSL/TLS (padrão da maioria dos provedores: Hostinger, Gmail, etc.)
+# Porta 143 → STARTTLS
+DST_HOST="imap.seu-provedor.com"
+DST_PORT="993"
+
+# Conta agregadora: todos os e-mails migrados chegam aqui como subpastas
+DST_USER="sua-conta@seudominio.com"
+DST_PASS="senha-da-conta-destino"
+
+# ── Contas a migrar ───────────────────────────────────────────────────────────
+# Formato de cada linha: "email_origem|senha_origem|pasta_destino"
+#
+# A pasta_destino é criada dentro de INBOX/ da conta destino.
+# Use ponto ( . ) para criar hierarquia de pastas:
+#
+#   "joao@empresa.com|senha|empresa.joao"
+#
+#   Resulta em:
+#     INBOX/
+#       empresa/
+#         joao/    ← e-mails de joao@empresa.com ficam aqui
+#
+# Para comentar uma conta (não migrar), adicione # no início da linha.
+#
+ACCOUNTS=(
+  "usuario1@dominio.com|SENHA_USUARIO1|dominio.usuario1"
+  "usuario2@dominio.com|SENHA_USUARIO2|dominio.usuario2"
+  # "usuario3@dominio.com|SENHA_USUARIO3|dominio.usuario3"  # descomente para incluir
+)
